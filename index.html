@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="None">
+        <meta name="author" content="Григорьев Максим">
+        
+        <link rel="shortcut icon" href="img/favicon.ico">
+        <title>ЛР № 1 · Веб-программирование</title>
+        <link href="css/bootstrap.min.css" rel="stylesheet">
+        <link href="css/fontawesome.min.css" rel="stylesheet">
+        <link href="css/brands.min.css" rel="stylesheet">
+        <link href="css/solid.min.css" rel="stylesheet">
+        <link href="css/v4-font-face.min.css" rel="stylesheet">
+        <link href="css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body class="homepage">
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">ЛР № 1 · Веб-программирование</a>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#no-1" class="nav-link">Лабораторная работа № 1. Работа с сокетами</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#_1" class="nav-link">Цель работы</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#1-udp" class="nav-link">1. Обмен сообщениями по UDP</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#2-tcp" class="nav-link">2. Вычисление гипотенузы по TCP</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#3-html-http" class="nav-link">3. Передача HTML по HTTP</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#4-tcp-" class="nav-link">4. Многопользовательский TCP-чат</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#5-get-post" class="nav-link">5. Журнал оценок с GET и POST</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#_3" class="nav-link">Вывод</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="no-1">Лабораторная работа № 1. Работа с сокетами</h1>
+<p><strong>Веб-программирование · Григорьев Максим · К3340</strong></p>
+<h2 id="_1">Цель работы</h2>
+<p>Реализовать обмен данными между клиентом и сервером по UDP и TCP, разобрать формат HTTP и организовать одновременную работу нескольких клиентов в чате.</p>
+<p>Программы написаны на Python 3.12 с использованием библиотеки <code>socket</code>. Серверы привязаны к адресу <code>127.0.0.1</code>, поэтому все примеры запускаются на одном компьютере. Каждый сервер использует отдельный порт.</p>
+<h2 id="1-udp">1. Обмен сообщениями по UDP</h2>
+<p>В <code>task1/server.py</code> сервер создаёт сокет типа <code>SOCK_DGRAM</code> и привязывает его к порту 5001 через <code>bind()</code>. Клиент из <code>task1/client.py</code> отправляет одну датаграмму методом <code>sendto()</code>. Метод <code>recvfrom()</code> возвращает серверу и сообщение, и адрес клиента. Сервер использует этот адрес для ответа.</p>
+<table>
+<thead>
+<tr>
+<th>Где наблюдался вывод</th>
+<th>Полученное сообщение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Терминал сервера</td>
+<td><code>Hello, server</code></td>
+</tr>
+<tr>
+<td>Терминал клиента</td>
+<td><code>Hello, client</code></td>
+</tr>
+</tbody>
+</table>
+<p>Клиент ждёт ответ после отправки датаграммы. UDP не гарантирует доставку, поэтому при потере сообщения клиент может остаться в ожидании.</p>
+<h2 id="2-tcp">2. Вычисление гипотенузы по TCP</h2>
+<p>Номер в списке — 9. Варианты повторяются через четыре позиции. Расчёт <code>(9 − 1) mod 4 + 1 = 1</code> даёт <strong>вариант 1, теорема Пифагора</strong>.</p>
+<p>Клиент из <code>task2/client.py</code> считывает два катета и подключается к порту 5002. Он передаёт значения через пробел и завершает строку символом <code>\n</code>. TCP передаёт поток байтов, поэтому признак конца строки позволяет серверу определить границу запроса, даже если данные приходят частями.</p>
+<p>Сервер из <code>task2/server.py</code> принимает соединение методом <code>accept()</code> и вычисляет <strong>c = √(a² + b²)</strong> с помощью <code>math.sqrt(a**2 + b**2)</code>. Например, для катетов 3 и 4 получаем √(9 + 16) = 5.</p>
+<table>
+<thead>
+<tr>
+<th>Первый катет</th>
+<th>Второй катет</th>
+<th>Ответ сервера</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>4</td>
+<td>Гипотенуза = 5.0</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>2</td>
+<td>Гипотенуза = 2.5</td>
+</tr>
+<tr>
+<td>1,5</td>
+<td>2</td>
+<td>Ошибка ввода</td>
+</tr>
+<tr>
+<td>−1</td>
+<td>2</td>
+<td>Ошибка ввода</td>
+</tr>
+<tr>
+<td>0</td>
+<td>4</td>
+<td>Ошибка ввода</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-html-http">3. Передача HTML по HTTP</h2>
+<p>В <code>task3/server.py</code> сервер принимает TCP-соединение на порту 8003. Он читает запрос до пустой строки, которая отделяет заголовки от тела. При запросе <code>GET /</code> сервер загружает <code>task3/index.html</code> в виде байтов и одним вызовом <code>sendall()</code> передаёт заголовки и содержимое файла.</p>
+<pre><code class="language-python">body = page.read_bytes()
+headers = (
+    &quot;HTTP/1.1 200 OK\r\n&quot;
+    &quot;Content-Type: text/html; charset=utf-8\r\n&quot;
+    f&quot;Content-Length: {len(body)}\r\n&quot;
+    &quot;Connection: close\r\n\r\n&quot;
+)
+conn.sendall(headers.encode() + body)
+</code></pre>
+<p>Проверка по адресу <a href="http://127.0.0.1:8003/">127.0.0.1:8003</a> вернула статус <code>200 OK</code>. Тело ответа совпало с файлом, а его длина в байтах — со значением <code>Content-Length</code>. Подсчёт байтов важен для кириллицы, поскольку в UTF-8 русская буква занимает два байта.</p>
+<h2 id="4-tcp-">4. Многопользовательский TCP-чат</h2>
+<p>Сервер <code>task4/server.py</code> слушает порт 5004. После каждого вызова <code>accept()</code> он запускает поток <code>threading.Thread</code> для нового соединения. Все участники используют один скрипт <code>task4/client.py</code>. В нём основной поток читает клавиатуру, а дополнительный принимает сообщения.</p>
+<p>Первой строкой клиент передаёт имя. Сервер проверяет его уникальность. Словарь <code>users</code> хранит соединения участников. Блокировка <code>threading.Lock</code> защищает словарь при регистрации, выходе и копировании списка адресатов. Блокировка send_lock предотвращает одновременную отправку в один сокет из разных потоков.</p>
+<h3 id="_2">Проверка с тремя участниками</h3>
+<ol>
+<li>К серверу подключились Максим, Анна и Иван.</li>
+<li>Максим отправил «Привет!». Анна и Иван получили строку <code>Максим: Привет!</code>.</li>
+<li>Попытка войти под именем «Анна» при активном пользователе «Анна» завершилась сообщением «Ошибка: имя пустое или уже занято».</li>
+<li>Иван отправил <code>/exit</code>. Остальные участники получили уведомление о выходе. После удаления записи из словаря удалось повторно войти под именем «Иван».</li>
+</ol>
+<h2 id="5-get-post">5. Журнал оценок с GET и POST</h2>
+<p>Сервер <code>task5/server.py</code> принимает запросы на порту 8005. Он вручную разбирает первую строку и заголовки запроса. Для отображения <a href="http://127.0.0.1:8005/">журнала</a> используется шаблон <code>task5/index.html</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Запрос</th>
+<th>Действие</th>
+<th>Ответ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /</code></td>
+<td>Вставить в шаблон по одной строке на дисциплину</td>
+<td><code>200 OK</code></td>
+</tr>
+<tr>
+<td><code>POST /</code></td>
+<td>Прочитать тело по Content-Length, разобрать форму и сохранить оценку</td>
+<td><code>303 See Other</code></td>
+</tr>
+</tbody>
+</table>
+<p>После успешной записи браузер следует перенаправлению на главную страницу. При обновлении страницы повторяется GET, поэтому уже добавленная оценка не дублируется.</p>
+<p>Названия дисциплин служат ключами словаря, а значения представляют собой списки оценок. Если предмета ещё нет в словаре, сервер создаёт для него пустой список. Метод <code>append()</code> добавляет в список очередную оценку. Названия должны совпадать точно. При выводе в HTML специальные символы экранируются функцией <code>html.escape()</code>.</p>
+<p>После отправки оценок 5 и 4 по математике и 3 по физике файл <code>task5/grades.json</code> содержал следующие данные.</p>
+<pre><code class="language-json">{
+  &quot;Математика&quot;: [5, 4],
+  &quot;Физика&quot;: [3]
+}
+</code></pre>
+<p>После перезапуска сервера в таблице сохранилась одна строка по математике с двумя оценками.</p>
+<h2 id="_3">Вывод</h2>
+<p>В UDP адрес для ответа удалось получить вместе с датаграммой. При работе с TCP потребовалось определить границы сообщений. Для калькулятора и чата использован перевод строки, а для тела HTTP-запроса — длина в байтах. Проверка чата показала, что три участника могут обмениваться сообщениями одновременно. В журнале группировка по ключу словаря позволила хранить все оценки одной дисциплины в одной записи.</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = ".",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="js/base.js"></script>
+
+        <div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>
+
+<!--
+MkDocs version : 1.6.1
+Build Date UTC : 2026-12-27 18:49:28.294258+00:00
+-->
